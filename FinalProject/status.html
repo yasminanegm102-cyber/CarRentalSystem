@@ -1,0 +1,34 @@
+<html>
+    <head>
+        <link rel="stylesheet" type="text/css" href="style.css">
+        <script type="text/javascript">
+            function validateForm(){
+                var plateid=document.getElementById("plateid").value;
+                if(plateid==null||plateid==""){
+                    alert("please enter your Plate ID");
+                    return false;
+                }
+                return true;
+            }
+        </script>
+    </head>
+<body>
+    <div class="login-box">
+<form action="status.php" method="post" onsubmit="return validateForm()">
+    <div class="user-box">
+       <label> Plate Number: </label><br><br><input type="text" id="plateid" name="plateid">
+        </div>
+        <div class="user-box">
+        <label>Change Status: </label> <br><br></div> <input type="radio" name="status" value="active" checked> Active
+        <input type="radio" name="status" value="out of service"> Out of Service
+        <input type="radio" name="status" value="rented"> Rented <br><br>
+        <input type="submit" name="change" value="Change" >
+        
+</form>
+<form action="status.php" method="post">
+    <div class="user-box">
+    <label>Register a new car? </label><br><br></div><input type="submit" name="register" value="Register">
+</form>
+</div>
+</body>
+</html>

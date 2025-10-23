@@ -1,0 +1,138 @@
+<html>
+
+<head>
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <script type="text/javascript">
+    function validateYear() {
+      const yearInput = document.getElementById('year');
+      
+      // Remove any non-digit characters from the input value
+      const inputValue = yearInput.value.replace(/\D/g, '');
+      yearInput.value = inputValue;
+      
+      // Check if the input value is empty or contains non-digit characters
+      if (inputValue.length !== 4) {
+        alert("Please enter a correct year format!");
+        return false;
+      }
+      return true;
+    }
+    function validateRate() {
+      var rateInput = document.getElementById("rate");
+      var rateValue = rateInput.value;
+
+      // Define a regular expression for float (numbers with optional decimal points)
+      var floatRegex = /^\d+(\.\d+)?$/;
+
+      // Check if the attribute value matches the regular expression
+      if (!floatRegex.test(rateValue)) {
+        alert("Please enter a valid float for the attribute.");
+        return false;
+      }
+      return true;
+    }
+    function validateForm() {
+      var model = document.getElementById("model").value;
+      var year = document.getElementById("year").value;
+      var plateid = document.getElementById("plateid").value;
+      var color = document.getElementById("color").value;
+      var status = document.querySelector('input[name="status"]:checked').value;
+      var officeid = document.getElementById("officeid").value;
+      var rate = document.getElementById("rate").value;
+
+      if (model == null || model == "") {
+        alert("please enter model!");
+        return false;
+      }
+      if (year == null || year == "") {
+        alert("please enter year!");
+        return false;
+      }
+      if (plateid == null || plateid == "") {
+        alert("please enter plate number!");
+        return false;
+      }
+      if (color == null || color == "") {
+        alert("please enter the car's color!");
+        return false;
+      }
+      if (status == null || status == "") {
+        alert("please enter car's status!");
+        return false;
+      }
+      if (officeid == null || officeid == "") {
+        alert("please enter the car's office number!");
+        return false;
+      } 
+      if (rate == null || rate == "") {
+        alert("please enter the car's office number!");
+        return false;
+      } 
+      if (!validateYear()) {
+        return false;
+      }
+      if (!validateRate()) {
+        return false;
+      }
+      return true;
+    }
+  
+
+  </script>
+</head>
+<body>
+<div class="login-box">
+  <form  action="car.php" method="post" onsubmit="return validateForm()">
+    <div class="user-box">
+    <label>Model: </label><br><input type="text" id="model" name="model">
+    <style>
+      label {
+          color: white;
+      }
+  </style>
+    </div>     
+    <div class="user-box">
+    <label>Year: </label><br><input type="text" id="year" name="year" onsubmit="validateYear()">
+    </div>
+    <div class="user-box">
+    <label>Plate Number: </label><br><input type="text" id="plateid" name="plateid">
+  </div>
+  <div class="user-box">
+    <label>Rate Per Day: </label><br><input type="text" id="rate" name="rate">
+  </div>
+    <div class="user-box">
+    <label for="color">Color:</label></div><br><br>
+  <select name="color" id="color">
+    <option value="">Select a color</option>
+    <option value="black">Black</option>
+    <option value="white">White</option>
+    <option value="grey">Grey</option>
+    <option value="silver">Silver</option>
+    <option value="red">Red</option>
+    <option value="blue">Blue</option>
+    <option value="gold">Gold</option>
+  </select>
+  <div class="user-box">
+    <label>Office Id: </label><br><input type="text" id="officeid" name="officeid">
+    </div>
+    <div class="user-box">
+    <label>Status: </label><br><br>
+  </div><input type="radio" name="status" value="active" checked> Active
+    <input type="radio" name="status" value="out of service"> Out of Service
+    <input type="radio" name="status" value="rented"> Rented 
+    <br><br>
+    <input type="submit" name="save" value="Save">
+  </form>
+  <form action="car.php" method="post">
+    <div class="user-box">
+    <label>Change status of an existing car?</label><br><br></div><input type="submit" name="exist" value="Change">
+    <div class="user-box">
+    <label>Not an Admin? </label><br><br></div><input type="submit" name="back" value="Go Back">
+  </form>
+</div>
+
+</body>
+
+</html>
+
+

@@ -1,0 +1,95 @@
+<html>
+
+<head>
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <script type="text/javascript">
+
+    function validateForm() {
+
+      var email = document.getElementById("email").value;
+      var name = document.getElementById("name").value;
+      var pwd = document.getElementById("password").value;
+      var address = document.getElementById("address").value;
+      var phone = document.getElementById("phone").value;
+      var confirm = document.getElementById("confirm").value;
+
+      if (name == null || name == "") {
+        alert("please enter your username!");
+        return false;
+      }
+      if (email == null || email == "") {
+        alert("please enter your email!");
+        return false;
+      }
+
+      var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (emailRegex.test(email) == false) {
+        alert("Please make sure your email is in the correct format!");
+        return false;
+      }
+
+      if (pwd == null || pwd == "") {
+        alert("please enter your password!");
+        return false;
+      }
+      if (confirm == null || confirm == "") {
+        alert("please confirm your password!");
+        return false;
+      }
+      if (confirm != pwd) {
+        alert("password & confirm password fields are not similar!");
+        return false;
+      }
+      if (phone == null || phone == "") {
+        alert("please enter your phone number!");
+        return false;
+      }
+      if (isNaN(phone) || parseInt(phone) !== parseFloat(phone)) {
+        alert("phone must be a numerical!");
+        return false; 
+    }
+      if (address == null || address == "") {
+        alert("please enter your address!");
+        return false;
+      }
+      
+      return true;
+    }
+
+  </script>
+</head>
+
+<body>
+  <div class="login-box">
+    <h2>Sign Up</h2>
+  <form  action="register.php" method="post" onsubmit="return validateForm()">
+    <div class="user-box">
+    <label>Name: </label><br><input type="text" id="name" name="name">
+    </div>
+    <div class="user-box">
+    <label>Email: </label><br><input type="text" id="email" name="email" placeholder="example@gmail.com">
+    </div>
+    <div class="user-box">
+    <label>Address: </label><br><input type="text" id="address" name="address">
+    </div>
+    <div class="user-box">
+    <label>Phone Number: </label><br><input type="text" id="phone" name="phone">
+  </div>
+    <div class="user-box">
+    <label>Password: </label><br><input type="password" id="password" name="password">
+  </div>
+  <div class="user-box">
+    <label>Confirm Password: </label><br><input type="password" id="confirm" name="confirm">
+    </div>
+    <br><input type="submit" name="register" value="Sign Up">
+
+  </form>
+  <form action="register.php" method="post">
+    <div class="user-box">
+    <label>already have an account? </label><br><br><br></div>
+    <input type="submit" name="login" value="Log In">
+  </form>
+</div>
+</body>
+
+</html>

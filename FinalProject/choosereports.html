@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script>
+        function validateDates1() {
+            var startDate = document.getElementById("start1").value;
+            var endDate = document.getElementById("end1").value;
+            if (startDate === "" || endDate === "") {
+                alert("Please fill in both start and end dates");
+                return false; // Prevent form submission
+            }
+            if (startDate > endDate) {
+                alert("End date cannot be before the start date");
+                return false; // Prevent form submission
+            }
+
+            return true; // Continue with form submission
+        }
+        function validateDates2() {
+            var startDate = document.getElementById("start2").value;
+            var endDate = document.getElementById("end2").value;
+            if (startDate === "" || endDate === "") {
+                alert("Please fill in both start and end dates");
+                return false; // Prevent form submission
+            }
+            if (startDate > endDate) {
+                alert("End date cannot be before the start date");
+                return false; 
+            }
+
+            return true; 
+        }
+        function validateDates3() {
+            var Date = document.getElementById("day").value;
+            if (Date === "") {
+                alert("Please fill in the date");
+                return false; // Prevent form submission
+            }
+            return true; 
+        }
+
+        function validateCust() {
+            var Customer_id = document.getElementById("Customer_id").value;
+            if (Customer_id === "") {
+                alert("Please fill in the Customer ID");
+                return false; // Prevent form submission
+            }
+            // Check if the input is a valid integer
+            if (isNaN(Customer_id) || parseInt(Customer_id) !== parseFloat(Customer_id)) {
+                alert("Customer ID must be a valid integer");
+                return false; // Prevent form submission
+            }
+            return true; 
+        }
+
+        function validateDates5() {
+            var startDate = document.getElementById("start5").value;
+            var endDate = document.getElementById("end5").value;
+            if (startDate === "" || endDate === "") {
+                alert("Please fill in both start and end dates");
+                return false; // Prevent form submission
+            }
+            if (startDate > endDate) {
+                alert("End date cannot be before the start date");
+                return false; 
+            }
+
+            return true; 
+        }
+  </script>
+  </head>
+    <body>
+      <div class="login-box">
+        <form action="report1.php" method="post" onsubmit="return validateDates1();">
+            <br><br><br><br>
+            <div class="user-box">
+                <label>Start Date:</label><br>
+                <input type="date" name="start1" id="start1">
+            </div>
+            <div class="user-box">
+                <label>End Date:</label><br>
+                <input type="date" name="end1" id="end1">
+            </div>
+            <input type="submit" name="save" value="Report 1">
+        </form>
+        
+        
+        <form action="report2.php" method="post" onsubmit="return validateDates2();">                
+          <div class="user-box">
+                    <label>Start Date: </label><br><input type="date" name="start2" id="start2">
+                    </div>     
+                    <div class="user-box">
+                    <label>End Date: </label><br><input type="date" name="end2" id="end2">
+                    </div>
+                    <input type="submit" name="save" value="Report 2">
+                  </form>
+        
+                <form action="report3.php" method="post"onsubmit="return validateDates3();">
+                    <div class="user-box">
+                        <label>Date: </label><br><input type="date" name="day" id="day">
+                        </div>     
+                        <input type="submit" name="save" value="Report 3">
+                      </form>
+                
+                    <form action="report4.php" method="post" onsubmit="return validateCust();">
+                        <div class="user-box">
+                            <label>Customer ID </label><br><input type="text" name="Customer_id" id="Customer_id">
+                            </div>     
+                            <input type="submit" name="save" value="Report 4">
+                          </form>
+                          <form action="report5.php" method="post" onsubmit="return validateDates5();">                           
+                             <div class="user-box">
+                                <label>Start Date: </label><br><input type="date" name="start5" id="start5">
+                                </div>     
+                                <div class="user-box">
+                                <label>End Date: </label><br><input type="date" name="end5" id="end5">
+                                </div>
+                                <input type="submit" name="save" value="Report 5">
+                              </form>
+        </div>
+    </body>
+</html>
+</head>

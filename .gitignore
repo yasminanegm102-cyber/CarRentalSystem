@@ -1,0 +1,26 @@
+# PHP
+*.log
+*.cache
+*.tmp
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Distribution folders
+.dist/
+
+# Sensitive files
+config.php
+.env
+
+# Vendor dependencies (if using Composer)
+vendor/
